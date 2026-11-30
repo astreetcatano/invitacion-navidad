@@ -42,10 +42,25 @@
       align-items: center;
       overflow-x: hidden;
       overflow-y: auto;
-      background: linear-gradient(135deg, #0b2d1c 0%, #1a4d2e 50%, #061c12 100%);
-      background-color: #0b2d1c;
-      background-attachment: fixed;
+      background: transparent;
       font-family: 'Poppins', sans-serif;
+    }
+
+    /* Un único fondo continuo detrás de todo el documento.
+       Evita los cortes que Safari puede producir con background-attachment: fixed. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        145deg,
+        #0b2d1c 0%,
+        #10452a 42%,
+        #0b3a25 72%,
+        #061c12 100%
+      );
     }
 
     /* Capa independiente: la nieve permanece dentro de la pantalla
