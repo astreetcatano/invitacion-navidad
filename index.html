@@ -1,359 +1,462 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NaviSENA - Ficha 3312680</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2d1c">
+  <title>NaviSENA - Ficha 3312680</title>
 
-        body {
-            background: linear-gradient(135deg, #0b2d1c 0%, #1a4d2e 50%, #061c12 100%);
-            font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-        }
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
 
-        /* Nieve cayendo */
-        .snowflake {
-            position: absolute;
-            top: -10px;
-            background: #ffffff;
-            border-radius: 50%;
-            opacity: 0.8;
-            pointer-events: none;
-            animation: fall linear infinite;
-        }
+  <style>
+    :root {
+      color-scheme: only light;
+      --green: #1a4d2e;
+      --deep-green: #0b2d1c;
+      --red: #b3000c;
+      --gold: #d4af37;
+    }
 
-        @keyframes fall {
-            0% {
-                transform: translateY(-10px) translateX(0);
-            }
-            100% {
-                transform: translateY(105vh) translateX(20px);
-            }
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        /* Contenedor Principal / Tarjeta */
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            border: 4px solid #d4af37;
-            border-radius: 25px;
-            width: 90%;
-            max-width: 440px;
-            padding: 25px 20px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(212, 175, 55, 0.4);
-            position: relative;
-            z-index: 10;
-            animation: floatCard 4s ease-in-out infinite;
-        }
+    html {
+      min-height: 100%;
+      background: #0b2d1c;
+    }
 
-        @keyframes floatCard {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
+    body {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(36px, env(safe-area-inset-top)) 0
+               max(36px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #0b2d1c 0%, #1a4d2e 50%, #061c12 100%);
+      background-color: #0b2d1c;
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+    }
 
-        /* Decoración de luces navideñas superiores */
-        .lights {
-            display: flex;
-            justify-content: space-around;
-            position: absolute;
-            top: -12px;
-            left: 20px;
-            right: 20px;
-        }
+    /* Capa independiente: la nieve permanece dentro de la pantalla
+       y no altera la altura ni el desplazamiento del documento. */
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      contain: strict;
+    }
 
-        .light {
-            width: 12px;
-            height: 14px;
-            border-radius: 50%;
-            animation: glow 1.5s infinite alternate;
-        }
+    .snowflake {
+      position: absolute;
+      top: -14px;
+      display: block;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: snowfall linear infinite;
+    }
 
-        .light:nth-child(1) { background: #ff3b30; animation-delay: 0s; }
-        .light:nth-child(2) { background: #4cd964; animation-delay: 0.3s; }
-        .light:nth-child(3) { background: #ffcc00; animation-delay: 0.6s; }
-        .light:nth-child(4) { background: #007aff; animation-delay: 0.9s; }
-        .light:nth-child(5) { background: #ff2d55; animation-delay: 1.2s; }
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -20px, 0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate3d(var(--drift), 110vh, 0);
+        opacity: 0;
+      }
+    }
 
-        @keyframes glow {
-            0% { opacity: 0.4; box-shadow: 0 0 2px rgba(255,255,255,0.2); }
-            100% { opacity: 1; box-shadow: 0 0 12px currentColor; }
-        }
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(90%, 440px);
+      margin: auto;
+      padding: 25px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid var(--gold);
+      border-radius: 25px;
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(212, 175, 55, 0.4);
+      animation: floatCard 4s ease-in-out infinite;
+    }
 
-        /* Personajes animados / Emojis grandes */
-        .characters {
-            font-size: 2.5rem;
-            margin-bottom: 2px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
 
-        .char-bounce {
-            display: inline-block;
-            animation: bounceChar 2s infinite ease-in-out;
-        }
+    .lights {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+    }
 
-        .char-bounce:nth-child(2) { animation-delay: 0.4s; }
-        .char-bounce:nth-child(3) { animation-delay: 0.8s; }
+    .light {
+      width: 12px;
+      height: 14px;
+      border-radius: 50%;
+      animation: glow 1.5s infinite alternate;
+    }
 
-        @keyframes bounceChar {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px) scale(1.05); }
-        }
+    .light:nth-child(1) { background: #ff3b30; animation-delay: 0s; }
+    .light:nth-child(2) { background: #4cd964; animation-delay: 0.3s; }
+    .light:nth-child(3) { background: #ffcc00; animation-delay: 0.6s; }
+    .light:nth-child(4) { background: #007aff; animation-delay: 0.9s; }
+    .light:nth-child(5) { background: #ff2d55; animation-delay: 1.2s; }
 
-        /* Títulos */
-        .title-badge {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #1a4d2e;
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
+    @keyframes glow {
+      from { opacity: 0.45; box-shadow: 0 0 2px rgba(255,255,255,0.2); }
+      to { opacity: 1; box-shadow: 0 0 12px rgba(255,255,255,0.35); }
+    }
 
-        h1 {
-            font-family: 'Mountains of Christmas', cursive;
-            font-size: 2.6rem;
-            color: #b3000c;
-            line-height: 1.1;
-            margin-bottom: 10px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-        }
+    .characters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 2px;
+      font-size: 2.5rem;
+    }
 
-        /* Detalles del Evento */
-        .event-details {
-            background: #f4f8f5;
-            border-left: 5px solid #1a4d2e;
-            border-radius: 8px;
-            padding: 12px 15px;
-            margin: 10px 0;
-            text-align: left;
-        }
+    .char-bounce {
+      display: inline-block;
+      animation: bounceChar 2s infinite ease-in-out;
+    }
 
-        .detail-item {
-            display: flex;
-            align-items: center;
-            margin: 6px 0;
-            font-size: 0.9rem;
-            color: #333;
-        }
+    .char-bounce:nth-child(2) { animation-delay: 0.4s; }
+    .char-bounce:nth-child(3) { animation-delay: 0.8s; }
 
-        .detail-item span {
-            font-size: 1.2rem;
-            margin-right: 10px;
-        }
+    @keyframes bounceChar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
 
-        .detail-item strong {
-            color: #1a4d2e;
-            margin-right: 5px;
-        }
+    .title-badge {
+      margin-bottom: 2px;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-        /* Botón de Confirmación con degradado verde y rojo */
-        .rsvp-container {
-            margin-top: 15px;
-        }
+    h1 {
+      margin-bottom: 10px;
+      color: var(--red);
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      line-height: 1.1;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
 
-        .btn-rsvp {
-            background: linear-gradient(135deg, #1a4d2e 0%, #b3000c 100%);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 13px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(26, 77, 46, 0.4);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
+    .event-details {
+      margin: 10px 0;
+      padding: 12px 15px;
+      border-left: 5px solid var(--green);
+      border-radius: 8px;
+      background: #f4f8f5;
+      text-align: left;
+    }
 
-        .btn-rsvp:hover {
-            transform: scale(1.03);
-            background: linear-gradient(135deg, #b3000c 0%, #1a4d2e 100%);
-            box-shadow: 0 8px 25px rgba(179, 0, 12, 0.6);
-        }
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      margin: 6px 0;
+      color: #333;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
 
-        .btn-rsvp:active {
-            transform: scale(0.97);
-        }
+    .detail-item > span {
+      flex: 0 0 28px;
+      margin-right: 10px;
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
 
-        .confirmed-msg {
-            display: none;
-            margin-top: 10px;
-            color: #1a4d2e;
-            font-weight: 700;
-            font-size: 0.95rem;
-            animation: fadeIn 0.5s ease;
-        }
+    .detail-item strong {
+      margin-right: 5px;
+      color: var(--green);
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .rsvp-container {
+      margin-top: 15px;
+    }
 
-        /* Pie de tarjeta */
-        .footer-text {
-            font-family: 'Mountains of Christmas', cursive;
-            font-size: 2.2rem;
-            color: #1a4d2e;
-            margin-top: 15px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-        }
-    </style>
+    .btn-rsvp {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px;
+      border: 0;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--red) 100%);
+      box-shadow: 0 6px 20px rgba(26, 77, 46, 0.4);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: hover) {
+      .btn-rsvp:hover {
+        transform: scale(1.03);
+        background: linear-gradient(135deg, var(--red) 0%, var(--green) 100%);
+        box-shadow: 0 8px 25px rgba(179, 0, 12, 0.6);
+      }
+    }
+
+    .btn-rsvp:active {
+      transform: scale(0.97);
+    }
+
+    .confirmed-msg {
+      display: none;
+      margin-top: 10px;
+      color: var(--green);
+      font-size: 0.95rem;
+      font-weight: 700;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer-text {
+      margin-top: 15px;
+      color: var(--green);
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        width: calc(100% - 28px);
+        padding: 23px 15px;
+      }
+
+      .detail-item {
+        font-size: 0.84rem;
+      }
+
+      .characters {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .light,
+      .char-bounce,
+      .snowflake {
+        animation: none !important;
+      }
+
+      .snowflake {
+        display: none;
+      }
+
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <div id="snow-layer" aria-hidden="true"></div>
 
-    <!-- Tarjeta Principal -->
-    <div class="card">
-        <div class="lights">
-            <div class="light"></div>
-            <div class="light"></div>
-            <div class="light"></div>
-            <div class="light"></div>
-            <div class="light"></div>
-        </div>
-
-        <!-- Personajes -->
-        <div class="characters">
-            <span class="char-bounce">🎅</span>
-            <span class="char-bounce">🎄</span>
-            <span class="char-bounce">🎁</span>
-        </div>
-
-        <div class="title-badge">Ficha 3312680</div>
-        <h1>¡NaviSENA Fest!</h1>
-
-        <!-- Información -->
-        <div class="event-details">
-            <div class="detail-item">
-                <span>📅</span>
-                <div><strong>Día:</strong> 7 de diciembre (Día de Velitas)</div>
-            </div>
-            <div class="detail-item">
-                <span>📍</span>
-                <div><strong>Lugar:</strong> Centro de Comercio SENA</div>
-            </div>
-            <div class="detail-item">
-                <span>👕</span>
-                <div><strong>Código de vestimenta:</strong> Ven con tu mejor pinta Navideña</div>
-            </div>
-        </div>
-
-        <!-- Botón -->
-        <div class="rsvp-container">
-            <button class="btn-rsvp" id="confirmBtn" onclick="confirmAttendance()">
-                <span>✨</span> ¡Confirmar Asistencia! <span>✨</span>
-            </button>
-            <div class="confirmed-msg" id="confirmedMsg">¡Wepaje asistencia confirmada! 🎉</div>
-        </div>
-
-        <div class="footer-text">¡Feliz Navidad!</div>
+  <main class="card">
+    <div class="lights" aria-hidden="true">
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
     </div>
 
-    <script>
-        // Generar Nieve Dinámica
-        function createSnowflakes() {
-            const numSnowflakes = 45;
-            for (let i = 0; i < numSnowflakes; i++) {
-                const snowflake = document.createElement('div');
-                snowflake.classList.add('snowflake');
-                
-                const size = Math.random() * 5 + 3 + 'px';
-                snowflake.style.width = size;
-                snowflake.style.height = size;
-                snowflake.style.left = Math.random() * 100 + 'vw';
-                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
-                snowflake.style.animationDelay = Math.random() * 5 + 's';
-                
-                document.body.appendChild(snowflake);
-            }
+    <div class="characters" aria-hidden="true">
+      <span class="char-bounce">🎅</span>
+      <span class="char-bounce">🎄</span>
+      <span class="char-bounce">🎁</span>
+    </div>
+
+    <div class="title-badge">Ficha 3312680</div>
+    <h1>¡NaviSENA Fest!</h1>
+
+    <section class="event-details" aria-label="Información del evento">
+      <div class="detail-item">
+        <span aria-hidden="true">📅</span>
+        <div><strong>Día:</strong> 7 de diciembre (Día de Velitas)</div>
+      </div>
+      <div class="detail-item">
+        <span aria-hidden="true">📍</span>
+        <div><strong>Lugar:</strong> Centro de Comercio SENA</div>
+      </div>
+      <div class="detail-item">
+        <span aria-hidden="true">👕</span>
+        <div><strong>Código de vestimenta:</strong> Ven con tu mejor pinta Navideña</div>
+      </div>
+    </section>
+
+    <div class="rsvp-container">
+      <button class="btn-rsvp" id="confirmBtn" type="button" onclick="confirmAttendance()">
+        <span aria-hidden="true">✨</span>
+        ¡Confirmar Asistencia!
+        <span aria-hidden="true">✨</span>
+      </button>
+      <div class="confirmed-msg" id="confirmedMsg" role="status" aria-live="polite">
+        ¡Wepaje asistencia confirmada! 🎉
+      </div>
+    </div>
+
+    <div class="footer-text">¡Feliz Navidad!</div>
+  </main>
+
+  <script>
+    // Nieve confinada a la ventana visible: no crea altura extra en la página.
+    function createSnowflakes() {
+      const layer = document.getElementById('snow-layer');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion) return;
+
+      const numberOfFlakes = 38;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < numberOfFlakes; i++) {
+        const flake = document.createElement('span');
+        const size = Math.random() * 5 + 3;
+        const duration = Math.random() * 7 + 7;
+
+        flake.className = 'snowflake';
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${-Math.random() * duration}s`;
+        flake.style.setProperty('--drift', `${(Math.random() - 0.5) * 100}px`);
+
+        fragment.appendChild(flake);
+      }
+
+      layer.appendChild(fragment);
+    }
+
+    function confirmAttendance() {
+      const btn = document.getElementById('confirmBtn');
+      const msg = document.getElementById('confirmedMsg');
+
+      if (btn.dataset.confirmed === 'true') return;
+      btn.dataset.confirmed = 'true';
+
+      // Confeti festivo durante 4.5 segundos.
+      if (typeof confetti === 'function') {
+        const duration = 4500;
+        const animationEnd = Date.now() + duration;
+        const defaults = {
+          startVelocity: 14,
+          spread: 360,
+          ticks: 150,
+          zIndex: 1000
+        };
+
+        function randomInRange(min, max) {
+          return Math.random() * (max - min) + min;
         }
 
-        // Animación más grande, lenta y pausada al confirmar asistencia
-        function confirmAttendance() {
-            const btn = document.getElementById('confirmBtn');
-            const msg = document.getElementById('confirmedMsg');
+        const interval = setInterval(() => {
+          const timeLeft = animationEnd - Date.now();
 
-            // Confeti más pausado y prolongado (4.5 segundos)
-            let duration = 4.5 * 1000;
-            let animationEnd = Date.now() + duration;
-            let defaults = { startVelocity: 14, spread: 360, ticks: 150, zIndex: 1000 };
+          if (timeLeft <= 0) {
+            clearInterval(interval);
+            return;
+          }
 
-            function randomInRange(min, max) {
-                return Math.random() * (max - min) + min;
-            }
+          const particleCount = 15 * (timeLeft / duration);
 
-            let interval = setInterval(function() {
-                let timeLeft = animationEnd - Date.now();
-                if (timeLeft <= 0) {
-                    return clearInterval(interval);
-                }
-                let particleCount = 15 * (timeLeft / duration);
-                confetti(Object.assign({}, defaults, {
-                    particleCount,
-                    origin: { x: randomInRange(0.2, 0.8), y: Math.random() - 0.2 },
-                    colors: ['#b3000c', '#1a4d2e', '#d4af37', '#ffffff', '#e67e22', '#f1c40f']
-                }));
-            }, 300);
+          confetti({
+            ...defaults,
+            particleCount,
+            origin: {
+              x: randomInRange(0.2, 0.8),
+              y: Math.random() - 0.2
+            },
+            colors: ['#b3000c', '#1a4d2e', '#d4af37', '#ffffff', '#e67e22', '#f1c40f']
+          });
+        }, 300);
+      }
 
-            // Emojis más grandes y con velocidad más lenta y elegante
-            triggerBiggerAndSlowerTreats();
+      triggerBiggerAndSlowerTreats();
 
-            btn.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                btn.style.transform = 'scale(1)';
-            }, 150);
+      btn.style.display = 'none';
+      msg.style.display = 'block';
+    }
 
-            btn.style.display = 'none';
-            msg.style.display = 'block';
-        }
+    function triggerBiggerAndSlowerTreats() {
+      const treats = ['🥮', '🍮', '🥟', '🎄', '⭐', '🕯️', '🎁'];
 
-        function triggerBiggerAndSlowerTreats() {
-            const treats = ['🥮', '🍮', '🥟', '🎄', '⭐', '🕯️', '🎁'];
-            for (let i = 0; i < 22; i++) {
-                const span = document.createElement('span');
-                span.innerText = treats[Math.floor(Math.random() * treats.length)];
-                span.style.position = 'fixed';
-                span.style.left = Math.random() * (window.innerWidth - 80) + 'px';
-                span.style.top = (window.innerHeight / 2 + 20) + 'px';
-                // Tamaño más grande (entre 2.2rem y 3.5rem)
-                span.style.fontSize = (Math.random() * 1.3 + 2.2) + 'rem';
-                span.style.zIndex = '9999';
-                // Duración de la transición más larga (4.5 segundos) para que floten muy despacio
-                span.style.transition = 'all 4.5s cubic-bezier(0.1, 0.7, 0.3, 1)';
-                span.style.pointerEvents = 'none';
-                
-                document.body.appendChild(span);
+      for (let i = 0; i < 22; i++) {
+        const treat = document.createElement('span');
 
-                setTimeout(() => {
-                    span.style.transform = `translate(${(Math.random() - 0.5) * 300}px, ${-Math.random() * 380 - 100}px) rotate(${Math.random() * 360}deg)`;
-                    span.style.opacity = '0';
-                }, 100);
+        treat.textContent = treats[Math.floor(Math.random() * treats.length)];
+        treat.style.position = 'fixed';
+        treat.style.left = `${Math.random() * Math.max(0, window.innerWidth - 80)}px`;
+        treat.style.top = `${window.innerHeight / 2 + 20}px`;
+        treat.style.fontSize = `${Math.random() * 1.3 + 2.2}rem`;
+        treat.style.zIndex = '9999';
+        treat.style.transition = 'transform 4.5s cubic-bezier(0.1, 0.7, 0.3, 1), opacity 4.5s ease';
+        treat.style.pointerEvents = 'none';
+        treat.setAttribute('aria-hidden', 'true');
 
-                setTimeout(() => {
-                    span.remove();
-                }, 4600);
-            }
-        }
+        document.body.appendChild(treat);
 
-        createSnowflakes();
-    </script>
+        requestAnimationFrame(() => {
+          treat.style.transform =
+            `translate(${(Math.random() - 0.5) * 300}px, ${-Math.random() * 380 - 100}px) rotate(${Math.random() * 360}deg)`;
+          treat.style.opacity = '0';
+        });
+
+        setTimeout(() => treat.remove(), 4700);
+      }
+    }
+
+    createSnowflakes();
+  </script>
 </body>
 </html>
